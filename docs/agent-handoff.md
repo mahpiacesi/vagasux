@@ -2,7 +2,7 @@
 
 > **Leia isto ao retomar uma sessão.** O chat pode aparecer vazio após summarization; este arquivo é o resumo visual persistente.
 
-**Última atualização:** 2026-10-13
+**Última atualização:** 2026-12-08
 
 ---
 
@@ -20,9 +20,9 @@
 | Termos | ✅ Live | Quem opera a VagasUX está só no Contato. Sem seção de cookies (#131, 02/10) |
 | SEO (catálogo + prerender) | ✅ Mergeado | PR #110 em 17/09 |
 | Página 404 | ✅ Live | PR #114 em 17/09 |
-| Collector Parceiros | ✅ Ativo | Scheduler 8h; só Ativo + Logo |
+| Collector Parceiros | ✅ Ativo | Scheduler 8h; Ativo + Logo, e também cupom e link (#170) |
 | Collector InHire | ✅ Mergeado | PR #106 — tenants públicos de Design |
-| `/parcerias` | ✅ Live | CTAs de contato ok, sem e-mail visível |
+| `/parcerias` | ✅ Live | O card abre o painel com logo, cupom e link (#170, 08/12). O aviso de cookies continua na frente |
 | Mural de vagas | ✅ Live | Filtro de contrato CLT, PJ e Freela (#164, 13/10). No celular, as pills quebram dentro do card (#165, 13/10). A busca aceita espaço entre palavras (#161, 12/10) |
 | Analytics (Clarity + GA4) | ✅ Mergeado | PR #42 |
 | Enrichment (IA) | ✅ Ativo | 31 vagas enriquecidas em catch-up 31/07 |
@@ -34,6 +34,11 @@
 ---
 
 ## Feito recentemente
+
+### Painel do parceiro (8 dez)
+- **PR #170** integrada: em `/parcerias`, o card abre um painel à direita com o logo, o cupom e o link da parceria.
+- Sem cupom, o texto é "Via link do parceiro." O aviso de cookies continua na frente e segue clicável.
+- Cupom e link vêm da database Parceiros no Notion.
 
 ### Filtro no celular (13 out)
 - **PR #165** mergeada: em `/oportunidades` e `/vagas-para-iniciantes`, no celular, cada grupo do filtro fica na própria linha e as pills quebram dentro do card. A página deixa de rolar para o lado.
@@ -294,6 +299,7 @@
 
 | Item | Status |
 |------|--------|
+| [PR #170 — painel do parceiro](https://github.com/mahpiacesi/vagasux/pull/170) | ✅ Integrada em 08/12 |
 | [PR #165 — filtro no celular](https://github.com/mahpiacesi/vagasux/pull/165) | ✅ Mergeada em 13/10 |
 | [PR #164 — filtro de contrato CLT, PJ e Freela](https://github.com/mahpiacesi/vagasux/pull/164) | ✅ Mergeada em 13/10 |
 | [PR #161 — espaço na busca das vagas](https://github.com/mahpiacesi/vagasux/pull/161) | ✅ Mergeada em 12/10 |
