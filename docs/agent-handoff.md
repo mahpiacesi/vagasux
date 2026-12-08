@@ -2,7 +2,7 @@
 
 > **Leia isto ao retomar uma sessão.** O chat pode aparecer vazio após summarization; este arquivo é o resumo visual persistente.
 
-**Última atualização:** 2026-11-03
+**Última atualização:** 2026-12-08
 
 ---
 
@@ -23,7 +23,7 @@
 | Collector Parceiros | ✅ Ativo | Scheduler 8h; só Ativo + Logo |
 | Collector InHire | ✅ Mergeado | PR #106 — tenants públicos de Design |
 | `/parcerias` | ✅ Live | CTAs de contato ok, sem e-mail visível |
-| Mural de vagas | ✅ Live | Curadoria humana fica publicada. Vaga que também está no mural leva o selo Também no mural (#168, 03/11). Filtro de contrato CLT, PJ e Freela (#164, 13/10). No celular, as pills quebram dentro do card (#165, 13/10) |
+| Mural de vagas | ✅ Live | Curadoria humana fica publicada e entra no site quando o Notion avisa, sem esperar as 8h (08/12). Vaga que também está no mural leva o selo Também no mural (#168, 03/11). Filtro de contrato CLT, PJ e Freela (#164, 13/10). No celular, as pills quebram dentro do card (#165, 13/10) |
 | Analytics (Clarity + GA4) | ✅ Mergeado | PR #42 |
 | Enrichment (IA) | ✅ Ativo | A trava de design, confiança e palavra no benefício vale só para os coletores gerais. A curadoria humana segue publicada (#168, 03/11) |
 | Collector VagasUX batch | ✅ Mergeado | PR #45 — RPC batch + Scheduler resiliente |
@@ -34,6 +34,11 @@
 ---
 
 ## Feito recentemente
+
+### Curadoria no aviso do Notion (8 dez)
+- A assinatura que já estava ativa manda a base Vagas para iniciantes para o fluxo de voluntários. Esse fluxo agora publica a vaga na hora.
+- Linha sem empresa, função ou link espera o próximo aviso. Apagar a linha no Notion não tira a vaga do site. A coleta das 8h continua como reserva.
+- Testes de 08/12 entraram na lista. O card Teste 2 foi expirado depois que as páginas saíram do Notion.
 
 ### Curadoria humana sem a trava da IA (3 nov)
 - **PR #168** mergeada: vaga que uma pessoa colocou na curadoria não passa pela trava de design, confiança, senioridade ou palavra no benefício. Essa trava fica só nas vagas dos coletores gerais.
@@ -300,6 +305,7 @@
 
 | Item | Status |
 |------|--------|
+| [PR #172, curadoria no aviso do Notion](https://github.com/mahpiacesi/vagasux/pull/172) | Registro do fluxo. A publicação já está no ar |
 | [PR #168, curadoria humana sem a trava da IA](https://github.com/mahpiacesi/vagasux/pull/168) | ✅ Mergeada em 03/11 |
 | [PR #165 — filtro no celular](https://github.com/mahpiacesi/vagasux/pull/165) | ✅ Mergeada em 13/10 |
 | [PR #164 — filtro de contrato CLT, PJ e Freela](https://github.com/mahpiacesi/vagasux/pull/164) | ✅ Mergeada em 13/10 |
