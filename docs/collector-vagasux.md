@@ -60,6 +60,19 @@ Linhas ignoradas (`skip = true`):
 4. No workflow **Collector VagasUX**, associe a credencial no node **Fetch curated jobs**.
 5. Publique o workflow e rode manualmente ou via **Scheduler**.
 
+## Webhook
+
+O fluxo **Publicar curadoria de vagas iniciantes** publica a linha assim que o Notion avisa, sem esperar as 8h. A coleta diária continua como reserva.
+
+| Campo | Valor |
+|-------|-------|
+| Workflow | `eXJOYtAvUeOVInbx` |
+| URL | `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-curated-jobs-events` |
+| Eventos | `page.created`, `page.properties_updated` |
+| Fonte | data source `f40df86d-dfc7-4fce-bcbd-dd1ff8b47ab0` |
+
+A assinatura fica na integração que já lê a base, na aba Webhooks. Use a URL acima, sem o UUID que o n8n mostra no meio do caminho. Linha sem empresa, função ou link fica de espera até o próximo aviso. Prazo vencido usa o campo `Inscrições até`.
+
 ## Scheduler
 
 Ordem diária: Greenhouse + Gupy → Remotar → **VagasUX** → Parceiros → expire >60d → enrichment.
