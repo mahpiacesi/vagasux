@@ -11,6 +11,9 @@ export type PartnerDisplay = {
   name: string
   logo: string | null
   siteUrl: string | null
+  offerText: string | null
+  couponCode: string | null
+  hasCoupon: boolean
 }
 
 export type HomeFeaturedPartnerDisplay = HomeFeaturedPartner & {
@@ -31,6 +34,9 @@ function fromSupabase(partner: Partner): PartnerDisplay {
     name: partner.name,
     logo: isSupabaseLogoUrl(partner.logo_url) ? partner.logo_url : null,
     siteUrl: partner.site_url,
+    offerText: partner.offer_text,
+    couponCode: partner.coupon_code,
+    hasCoupon: Boolean(partner.has_coupon),
   }
 }
 
@@ -40,6 +46,9 @@ function fromFallback(): PartnerDisplay[] {
     name: partner.name,
     logo: null,
     siteUrl: null,
+    offerText: null,
+    couponCode: null,
+    hasCoupon: false,
   }))
 }
 

@@ -20,7 +20,7 @@ Logos **não** ficam no repo nem no GitHub. O site lê **`logo_url`** do Supabas
 1. Buscar páginas da database Parceiros
 2. Mapear ativos com logo
 3. `deactivate_all_partners()` — marca todos inativos
-4. Para cada parceiro: download logo (URL temporária Notion) → upload Storage → `upsert_partner()`
+4. Para cada parceiro: download logo (URL temporária Notion) → upload Storage → `upsert_partner()` com site, texto de `Cupom/Oferta`, código do cupom e `Possui cupom?`
 5. Parceiros removidos do Notion permanecem `is_active = false`
 
 ## Deploy do workflow

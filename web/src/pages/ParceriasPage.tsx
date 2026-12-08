@@ -8,6 +8,7 @@ import {
 import { useEffect, useState } from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { ParceriasHero } from '@/components/ParceriasHero'
+import { PartnerDetailSheet } from '@/components/PartnerDetailSheet'
 import { loadActivePartners, type PartnerDisplay } from '@/lib/partners'
 import { mediaKit, parceriasContact, parceriasHashes } from '@/lib/siteLinks'
 import { cn } from '@/lib/utils'
@@ -101,17 +102,19 @@ const impactStats = [
 ] as const
 
 function PartnerLogoCard({
-  name,
-  logo,
+  partner,
   index,
+  onSelect,
 }: {
-  name: string
-  logo: string | null
+  partner: PartnerDisplay
   index: number
+  onSelect: (partner: PartnerDisplay) => void
 }) {
   return (
-    <article
-      className="parcerias-logo-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-neutral-500/10 bg-neutral-100 p-4 shadow-[0_12px_36px_-28px_rgb(7_0_58_/_0.35)]"
+    <button
+      type="button"
+      onClick={() => onSelect(partner)}
+      className="parcerias-logo-card group relative flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-neutral-500/10 bg-neutral-100 p-4 text-left font-[inherit] shadow-[0_12px_36px_-28px_rgb(7_0_58_/_0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
       style={{ animationDelay: `${60 + (index % 12) * 40}ms` }}
     >
       <div
@@ -119,29 +122,33 @@ function PartnerLogoCard({
         aria-hidden
       />
       <div className="relative z-10 flex h-16 w-full items-center justify-center md:h-[4.5rem]">
-        {logo ? (
+        {partner.logo ? (
           <img
-            src={logo}
-            alt={name}
+            src={partner.logo}
+            alt=""
             className="max-h-full max-w-[85%] object-contain opacity-85 transition-all duration-300 group-hover:scale-[1.04] group-hover:opacity-100"
             loading="lazy"
             decoding="async"
           />
         ) : (
           <span className="text-center text-xs font-bold text-neutral-400">
-            {name}
+            {partner.name}
           </span>
         )}
       </div>
       <p className="relative z-10 mt-3 line-clamp-2 text-center text-[0.7rem] font-bold leading-snug text-neutral-500">
-        {name}
+        {partner.name}
+        <span className="sr-only">. Abrir detalhes da parceria</span>
       </p>
-    </article>
+    </button>
   )
 }
 
 export function ParceriasPage() {
   const [partners, setPartners] = useState<PartnerDisplay[]>([])
+  const [selectedPartner, setSelectedPartner] = useState<PartnerDisplay | null>(
+    null,
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -244,14 +251,22 @@ export function ParceriasPage() {
             {partners.map((partner, index) => (
               <PartnerLogoCard
                 key={partner.slug}
-                name={partner.name}
-                logo={partner.logo}
+                partner={partner}
                 index={index}
+                onSelect={setSelectedPartner}
               />
             ))}
           </div>
         </div>
       </section>
+
+      <PartnerDetailSheet
+        partner={selectedPartner}
+        open={selectedPartner !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedPartner(null)
+        }}
+      />
 
       <section
         id="como-apoiar"

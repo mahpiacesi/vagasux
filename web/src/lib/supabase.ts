@@ -66,7 +66,16 @@ export async function fetchPublishedJobs(
   return (data ?? []) as unknown as Job[]
 }
 
-const partnerColumns = ['id', 'slug', 'name', 'logo_url', 'site_url'] as const
+const partnerColumns = [
+  'id',
+  'slug',
+  'name',
+  'logo_url',
+  'site_url',
+  'offer_text',
+  'coupon_code',
+  'has_coupon',
+] as const
 
 export async function fetchActivePartners(): Promise<Partner[]> {
   const { data, error } = await supabase
