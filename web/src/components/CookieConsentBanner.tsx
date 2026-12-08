@@ -44,12 +44,15 @@ export function CookieConsentBanner() {
 
   if (!visible) return null
 
+  // Radix trava o restante da página quando um painel abre. O aviso
+  // continua recebendo o clique, porque a escolha de cookies vem antes.
   return (
     <div
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-description"
-      className="fixed inset-x-0 bottom-0 z-[100] p-3 md:p-4"
+      data-cookie-banner
+      className="pointer-events-auto fixed inset-x-0 bottom-0 z-[100] p-3 md:p-4"
     >
       <div
         className={cn(
