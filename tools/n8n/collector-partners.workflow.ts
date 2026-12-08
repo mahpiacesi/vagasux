@@ -131,6 +131,28 @@ function pickLogoFile(row) {
   return null;
 }
 
+function pickNamed(row, keys) {
+  for (const key of keys) {
+    if (row[key] != null) return pickString(row[key]);
+  }
+  return null;
+}
+
+function pickCouponCode(offer) {
+  const match = String(offer || '').match(/cupom\\s+([A-Za-z0-9&_+-]+)/i);
+  return match ? match[1] : '';
+}
+
+function pickHasCoupon(row) {
+  const raw = pickNamed(row, [
+    'property_possui_cupom',
+    'Possui cupom?',
+    'property_possui_cupom?',
+  ]);
+  if (raw == null) return null;
+  return raw.toLowerCase() === 'sim';
+}
+
 function extFromName(name, url) {
   const urlSource = String(url || '').toLowerCase();
   const urlMatch = urlSource.match(/\\.([a-z0-9]+)(?:\\?|$)/);
@@ -165,6 +187,14 @@ for (const item of items) {
   const logoUrl = logo?.url ? String(logo.url).trim() : '';
   const logoExt = logoUrl ? extFromName(logo?.name, logoUrl) : 'png';
   const siteUrl = pickString(row.property_site ?? row.Site ?? row.site) || null;
+  const offerText = pickNamed(row, [
+    'property_cupom_oferta',
+    'Cupom/Oferta',
+    'cupom_oferta',
+  ]);
+  const couponCode =
+    offerText == null ? null : pickCouponCode(offerText) || '';
+  const hasCoupon = pickHasCoupon(row);
 
   out.push({
     json: {
@@ -172,6 +202,9 @@ for (const item of items) {
       name,
       slug,
       site_url: siteUrl,
+      offer_text: offerText,
+      coupon_code: couponCode,
+      has_coupon: hasCoupon,
       logo_source_url: logoUrl || null,
       logo_ext: logoExt,
       logo_storage_path: \`\${slug}.\${logoExt}\`,
@@ -320,7 +353,7 @@ const upsertPartner = node({
       contentType: 'json',
       specifyBody: 'json',
       jsonBody: expr(
-        "{{ JSON.stringify({ p_notion_page_id: String($('Download logo').item.json.notion_page_id), p_slug: $('Download logo').item.json.slug, p_name: $('Download logo').item.json.name, p_logo_url: 'https://xbvspzwjjjtkvecseoog.supabase.co/storage/v1/object/public/partner-logos/' + $('Download logo').item.json.logo_storage_path, p_site_url: $('Download logo').item.json.site_url || null }) }}",
+        "{{ JSON.stringify({ p_notion_page_id: String($('Download logo').item.json.notion_page_id), p_slug: $('Download logo').item.json.slug, p_name: $('Download logo').item.json.name, p_logo_url: 'https://xbvspzwjjjtkvecseoog.supabase.co/storage/v1/object/public/partner-logos/' + $('Download logo').item.json.logo_storage_path, p_site_url: $('Download logo').item.json.site_url || null, p_offer_text: $('Download logo').item.json.offer_text, p_coupon_code: $('Download logo').item.json.coupon_code, p_has_coupon: $('Download logo').item.json.has_coupon }) }}",
       ),
       options: { timeout: 30000 },
     },

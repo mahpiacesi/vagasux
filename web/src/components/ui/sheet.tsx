@@ -4,6 +4,10 @@ import { Dialog as SheetPrimitive } from 'radix-ui'
 
 import { cn } from '@/lib/utils'
 
+function isCookieBannerTarget(target: EventTarget | null) {
+  return target instanceof Element && target.closest('[data-cookie-banner]') != null
+}
+
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
@@ -47,6 +51,8 @@ function SheetContent({
   children,
   side = 'right',
   showCloseButton = true,
+  onPointerDownOutside,
+  onInteractOutside,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: 'top' | 'right' | 'bottom' | 'left'
@@ -58,6 +64,14 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
+        onPointerDownOutside={(event) => {
+          if (isCookieBannerTarget(event.target)) event.preventDefault()
+          onPointerDownOutside?.(event)
+        }}
+        onInteractOutside={(event) => {
+          if (isCookieBannerTarget(event.target)) event.preventDefault()
+          onInteractOutside?.(event)
+        }}
         className={cn(
           'fixed z-50 flex flex-col bg-neutral-100 text-neutral-500 shadow-2xl outline-none transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500',
           side === 'right' &&
