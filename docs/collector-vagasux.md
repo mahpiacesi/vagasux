@@ -60,6 +60,14 @@ Linhas ignoradas (`skip = true`):
 4. No workflow **Collector VagasUX**, associe a credencial no node **Fetch curated jobs**.
 5. Publique o workflow e rode manualmente ou via **Scheduler**.
 
+## Webhook
+
+A assinatura do Notion que já está ativa manda os avisos da base **Vagas para iniciantes** para o fluxo **Receber eventos do Notion — voluntários** (`k6A0KsNveh4ponsn`), na URL `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-volunteers-events`.
+
+Esse fluxo publica a vaga quando o aviso é `page.created` ou `page.properties_updated` dessa base. Linha sem empresa, função ou link fica de espera até o próximo aviso. Prazo vencido usa o campo `Inscrições até`. A coleta das 8h continua como reserva.
+
+Não é preciso criar outra assinatura. O fluxo separado **Publicar curadoria de vagas iniciantes** (`eXJOYtAvUeOVInbx`) faz a mesma gravação se um aviso chegar em `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-curated-jobs-events`.
+
 ## Scheduler
 
 Ordem diária: Greenhouse + Gupy → Remotar → **VagasUX** → Parceiros → expire >60d → enrichment.
