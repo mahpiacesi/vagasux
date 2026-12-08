@@ -128,7 +128,7 @@ export function PartnerDetailSheet({
 
               {parsed.linkOnly ? (
                 <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                  O desconto já está no link da parceria.
+                  Via link do parceiro.
                 </p>
               ) : null}
 
