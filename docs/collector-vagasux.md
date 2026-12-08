@@ -62,16 +62,11 @@ Linhas ignoradas (`skip = true`):
 
 ## Webhook
 
-O fluxo **Publicar curadoria de vagas iniciantes** publica a linha assim que o Notion avisa, sem esperar as 8h. A coleta diária continua como reserva.
+A assinatura do Notion que já está ativa manda os avisos da base **Vagas para iniciantes** para o fluxo **Receber eventos do Notion — voluntários** (`k6A0KsNveh4ponsn`), na URL `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-volunteers-events`.
 
-| Campo | Valor |
-|-------|-------|
-| Workflow | `eXJOYtAvUeOVInbx` |
-| URL | `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-curated-jobs-events` |
-| Eventos | `page.created`, `page.properties_updated` |
-| Fonte | data source `f40df86d-dfc7-4fce-bcbd-dd1ff8b47ab0` |
+Esse fluxo publica a vaga quando o aviso é `page.created` ou `page.properties_updated` dessa base. Linha sem empresa, função ou link fica de espera até o próximo aviso. Prazo vencido usa o campo `Inscrições até`. A coleta das 8h continua como reserva.
 
-A assinatura fica na integração que já lê a base, na aba Webhooks. Use a URL acima, sem o UUID que o n8n mostra no meio do caminho. Linha sem empresa, função ou link fica de espera até o próximo aviso. Prazo vencido usa o campo `Inscrições até`.
+Não é preciso criar outra assinatura. O fluxo separado **Publicar curadoria de vagas iniciantes** (`eXJOYtAvUeOVInbx`) faz a mesma gravação se um aviso chegar em `https://n8n-lws1.srv1866525.hstgr.cloud/webhook/notion-curated-jobs-events`.
 
 ## Scheduler
 
